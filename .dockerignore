@@ -1,0 +1,21 @@
+# IDE
+.idea/
+*.iml
+
+# Build systems
+.gradle/
+build/
+bin/
+out/
+
+# Version control
+.git/
+.gitignore
+
+# Project specific files to ignore (keeping chat_history.json)
+Dockerfile
+.dockerignore
+
+# OS files
+.DS_Store
+Thumbs.db

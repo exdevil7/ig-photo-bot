@@ -1,0 +1,30 @@
+services:
+  ig-photo-bot:
+    build: .
+    image: ig-photo-bot:latest
+    container_name: ig-photo-bot
+    ports:
+      - "8080:8080" #if you want to access the bot from outside
+    environment:
+      - IG_PHOTO_BOT_TOKEN=${IG_PHOTO_BOT_TOKEN}
+      - INSTALOADER_BASE_URL=${INSTALOADER_BASE_URL}
+      - TZ=${TZ:-Asia/Tokyo}
+      - TELEGRAM_BOT_HISTORY_FILE=/app/data/chat_history.json
+    volumes:
+      - history_data:/app/data
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/ig-photo-bot/api/actuator/health" ]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s #give the JVM time to start up before checking
+    restart: unless-stopped
+    networks:
+      - shared-network
+volumes:
+  history_data:
+
+
+networks:
+  shared-network:
+    external: true

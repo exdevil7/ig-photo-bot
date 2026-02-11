@@ -1,0 +1,61 @@
+def JAVA_VERSION = 25
+def MIN_COVERAGE = 0.80
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(JAVA_VERSION)
+    }
+}
+
+sourceSets {
+    intTest {
+        compileClasspath += main.output + test.output
+        runtimeClasspath += main.output + test.output
+    }
+}
+
+configurations {
+    intTestImplementation.extendsFrom testImplementation
+}
+
+repositories {
+    mavenCentral()
+}
+
+def integrationTest = tasks.register('integrationTest', Test) {
+    description = 'Runs integration tests.'
+    group = 'verification'
+    testClassesDirs = sourceSets.intTest.output.classesDirs
+    classpath = sourceSets.intTest.runtimeClasspath
+    useJUnitPlatform()
+    outputs.upToDateWhen { false }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    outputs.upToDateWhen { false }
+}
+
+jacocoTestReport {
+    executionData(tasks.test, integrationTest.get())
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+jacocoTestCoverageVerification {
+    executionData(tasks.test, integrationTest.get())
+    violationRules {
+        rule {
+            limit {
+                minimum = MIN_COVERAGE
+            }
+        }
+    }
+}
+
+//tasks.named('check') {
+//    dependsOn integrationTest
+//    dependsOn jacocoTestReport, jacocoTestCoverageVerification
+//}

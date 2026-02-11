@@ -1,0 +1,28 @@
+server:
+  servlet:
+    context-path: /ig-photo-bot/api
+
+spring:
+  application:
+    name: ig-photo-bot
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  pattern.console: "${LOGPATTERN_CONSOLE:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %msg%n}"
+
+telegram.bot:
+  token: "${IG_PHOTO_BOT_TOK}"
+  history:
+    file: "${TELEGRAM_BOT_HISTORY_FILE:chat_history.json}"
+    limit: 75
+  message.max-ttl: 300
+
+instaloader.base-url: "${INSTALOADER_BASE_URL:http://127.0.0.1:8000/instaloader/images/{username}}"
