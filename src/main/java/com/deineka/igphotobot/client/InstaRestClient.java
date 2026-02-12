@@ -27,10 +27,13 @@ public class InstaRestClient {
             "Mozilla/5.0 (iPhone; CPU iPhone OS 17_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1");
 
     private final OkHttpClient client;
+    private final ObjectMapper objectMapper;
     private final String baseUrl;
 
-    public InstaRestClient(OkHttpClient client, @Value("${instaloader.base-url}") String baseUrl) {
+    public InstaRestClient(OkHttpClient client, ObjectMapper objectMapper,
+            @Value("${instaloader.base-url}") String baseUrl) {
         this.client = client;
+        this.objectMapper = objectMapper;
         this.baseUrl = baseUrl;
     }
 
@@ -50,8 +53,7 @@ public class InstaRestClient {
             if (!response.isSuccessful() || response.body() == null) {
                 return Optional.empty();
             }
-            ObjectMapper mapper = new ObjectMapper();
-            List<String> urls = mapper.readValue(response.body().string(),
+            List<String> urls = objectMapper.readValue(response.body().string(),
                     new TypeReference<>() {
                     });
             return Optional.of(urls);

@@ -50,6 +50,10 @@ public class HandlerResult {
         this.medias.add(medias);
     }
 
+    public void addMediaBatches(List<List<InputMedia>> batches) {
+        this.medias.addAll(batches);
+    }
+
     public boolean isMedia() {
         return !medias.isEmpty() && medias.getFirst() != null && !medias.getFirst().isEmpty();
     }

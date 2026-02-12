@@ -19,7 +19,7 @@ logging:
   pattern.console: "${LOGPATTERN_CONSOLE:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %msg%n}"
 
 telegram.bot:
-  token: "${IG_PHOTO_BOT_TOK}"
+  token: "${IG_PHOTO_BOT_TOKEN}"
   history:
     file: "${TELEGRAM_BOT_HISTORY_FILE:chat_history.json}"
     limit: 75

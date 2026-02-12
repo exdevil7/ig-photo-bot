@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.web.util.UriComponentsBuilder;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.util.List;
@@ -23,8 +24,9 @@ import static org.mockito.Mockito.*;
 class InstaRestClientTest {
     private static final String EXAMPLE_USER = "exampleUser";
     private final OkHttpClient mockClient = mock(OkHttpClient.class);
+    private final ObjectMapper objectMapper = new ObjectMapper();
     private final String baseUrl = "https://example.com";
-    private final InstaRestClient instaRestClient = new InstaRestClient(mockClient, baseUrl);
+    private final InstaRestClient instaRestClient = new InstaRestClient(mockClient, objectMapper, baseUrl);
 
     @Test
     void testGetImageUrlsReturnsUrlsOnSuccessfulResponse() {

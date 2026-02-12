@@ -19,8 +19,9 @@ public class ImageUtils {
     public static byte[] reformatForIphone(byte[] imageData) {
         try (ByteArrayInputStream bais = new ByteArrayInputStream(imageData)) {
             BufferedImage originalImage = ImageIO.read(bais);
-            if (originalImage == null) return imageData;
-
+            if (originalImage == null){
+                return imageData;
+            }
             BufferedImage cropped = cropToAspectRatio(originalImage, IPHONE_ASPECT_RATIO);
             BufferedImage scaled = scaleImage(cropped, IPHONE_WIDTH, IPHONE_HEIGHT);
 
@@ -52,10 +53,14 @@ public class ImageUtils {
     }
 
     private static BufferedImage scaleImage(BufferedImage img, int targetW, int targetH) {
-        Image scaled = img.getScaledInstance(targetW, targetH, Image.SCALE_SMOOTH);
         BufferedImage output = new BufferedImage(targetW, targetH, BufferedImage.TYPE_INT_RGB);
         Graphics2D g2d = output.createGraphics();
-        g2d.drawImage(scaled, 0, 0, null);
+
+        g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+        g2d.drawImage(img, 0, 0, targetW, targetH, null);
         g2d.dispose();
         return output;
     }

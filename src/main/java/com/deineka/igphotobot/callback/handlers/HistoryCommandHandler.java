@@ -19,7 +19,6 @@ public class HistoryCommandHandler implements CommandHandler {
 
     @Value("${telegram.bot.history.limit}")
     private String defaultHistoryLimit;
-
     private final HistoryService historyService;
 
     public HistoryCommandHandler(HistoryService historyService) {
@@ -35,12 +34,12 @@ public class HistoryCommandHandler implements CommandHandler {
             return new HandlerResult("{empty history}");
         }
 
-        String formattedHistory = formatHistory(historyRecords, getLimit(update));
+        String formattedHistory = formatHistory(historyRecords);
         return new HandlerResult(formattedHistory, 60);
     }
 
-    private String formatHistory(List<HistoryRecord> records, int limit) {
-        limit = Math.min(limit, records.size());
+    private String formatHistory(List<HistoryRecord> records) {
+        int limit = Math.min(Integer.parseInt(defaultHistoryLimit), records.size());
         String historyContent = records.stream()
                 .skip(Math.max(0, records.size() - limit))
                 .map(HistoryRecord::toStringRepresentation)
@@ -48,20 +47,10 @@ public class HistoryCommandHandler implements CommandHandler {
                         Collectors.joining("\n", "", "\n"),
                         content -> content.length() > MAX_MESSAGE_SIZE
                                 ? content.substring(content.length() - MAX_MESSAGE_SIZE) // trim to max msg size
-                                : content
-                ));
-
+                                : content));
 
         return String.format(HISTORY_HEADER, limit) + historyContent;
     }
-
-    private int getLimit(Update update) {
-        return extractParam(update)
-                .filter(StringUtils::isNumeric)
-                .map(Integer::parseInt)
-                .orElse(Integer.parseInt(defaultHistoryLimit));
-    }
-
 
     @Override
     public String getCommandIdentifier() {
